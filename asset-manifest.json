@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/menu-order-app/static/css/main.d9e5515d.css",
-    "main.js": "/menu-order-app/static/js/main.c3988062.js",
+    "main.js": "/menu-order-app/static/js/main.42bc7e81.js",
     "index.html": "/menu-order-app/index.html",
     "main.d9e5515d.css.map": "/menu-order-app/static/css/main.d9e5515d.css.map",
-    "main.c3988062.js.map": "/menu-order-app/static/js/main.c3988062.js.map"
+    "main.42bc7e81.js.map": "/menu-order-app/static/js/main.42bc7e81.js.map"
   },
   "entrypoints": [
     "static/css/main.d9e5515d.css",
-    "static/js/main.c3988062.js"
+    "static/js/main.42bc7e81.js"
   ]
 }
