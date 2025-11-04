@@ -7,9 +7,16 @@ interface OrderItem {
   quantity: number;
 }
 
+type AddToOrderInput = {
+  id: number;
+  name: string;
+  price: number;
+  quantity?: number;
+};
+
 interface OrderContextType {
-  order: OrderItem[];
-  addToOrder: (item: OrderItem) => void;
+  orderItems: OrderItem[];
+  addToOrder: (item: AddToOrderInput) => void;
   removeFromOrder: (id: number) => void;
   clearOrder: () => void;
 }
@@ -17,39 +24,40 @@ interface OrderContextType {
 const OrderContext = createContext<OrderContextType | undefined>(undefined);
 
 export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [order, setOrder] = useState<OrderItem[]>([]);
+  const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
 
-  const addToOrder = (item: OrderItem) => {
-    setOrder((prevOrder) => {
-      const existingItem = prevOrder.find((orderItem) => orderItem.id === item.id);
-      if (existingItem) {
-        return prevOrder.map((orderItem) =>
-          orderItem.id === item.id ? { ...existingItem, quantity: existingItem.quantity + 1 } : orderItem
+  const addToOrder = (item: AddToOrderInput) => {
+    setOrderItems((prev) => {
+      const existing = prev.find(i => i.id === item.id);
+      const qtyToAdd = typeof item.quantity === 'number' ? item.quantity : 1;
+      if (existing) {
+        return prev.map(i =>
+          i.id === item.id ? { ...i, quantity: i.quantity + qtyToAdd } : i
         );
       }
-      return [...prevOrder, { ...item, quantity: 1 }];
+      return [...prev, { id: item.id, name: item.name, price: item.price, quantity: qtyToAdd }];
     });
   };
 
   const removeFromOrder = (id: number) => {
-    setOrder((prevOrder) => prevOrder.filter((item) => item.id !== id));
+    setOrderItems((prev) => prev.filter((i) => i.id !== id));
   };
 
   const clearOrder = () => {
-    setOrder([]);
+    setOrderItems([]);
   };
 
   return (
-    <OrderContext.Provider value={{ order, addToOrder, removeFromOrder, clearOrder }}>
+    <OrderContext.Provider value={{ orderItems, addToOrder, removeFromOrder, clearOrder }}>
       {children}
     </OrderContext.Provider>
   );
 };
 
-export const useOrder = () => {
+export const useOrderContext = () => {
   const context = useContext(OrderContext);
   if (context === undefined) {
-    throw new Error('useOrder must be used within an OrderProvider');
+    throw new Error('useOrderContext must be used within an OrderProvider');
   }
   return context;
 };

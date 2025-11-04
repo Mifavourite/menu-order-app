@@ -1,21 +1,27 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import ThemeToggle from '../UI/ThemeToggle';
 
 const Header: React.FC = () => {
     return (
-        <header className="header">
+        <header className="header" role="banner">
             <h1>Menu Order App</h1>
-            <nav>
+            <nav aria-label="Main navigation">
                 <ul>
                     <li>
-                        <Link to="/">Home</Link>
+                        <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+                            Home
+                        </NavLink>
                     </li>
                     <li>
-                        <Link to="/menu">Menu</Link>
+                        <NavLink to="/menu" className={({ isActive }) => (isActive ? 'active' : '')}>
+                            Menu
+                        </NavLink>
                     </li>
                     <li>
-                        <Link to="/cart">Cart</Link>
+                        <NavLink to="/cart" className={({ isActive }) => (isActive ? 'active' : '')}>
+                            Cart
+                        </NavLink>
                     </li>
                 </ul>
             </nav>

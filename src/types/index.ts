@@ -1,27 +1,33 @@
-export type MenuItem = {
-  id: string;
+export interface MenuItemType {
+  id: number;
   name: string;
-  description: string;
+  description?: string;
+  price: number | string;
+  category?: string;
+  quantity?: number;
+}
+
+export interface OrderItemType {
+  id: number;
+  name: string;
   price: number;
-  category: string;
-};
-
-export type OrderItem = {
-  item: MenuItem;
   quantity: number;
-};
+}
 
+/** Theme */
 export type Theme = 'light' | 'dark';
 
 export interface ThemeContextType {
-  theme: Theme;
+  isDarkMode: boolean;
   toggleTheme: () => void;
 }
 
+/** Order context shape used across the app */
 export interface OrderContextType {
-  items: OrderItem[];
-  addItem: (item: MenuItem) => void;
-  removeItem: (id: string) => void;
+  orderItems: OrderItemType[];
+  addToOrder: (item: { id: number; name: string; price: number; quantity?: number }) => void;
+  removeFromOrder: (id: number) => void;
   clearOrder: () => void;
-  totalPrice: number;
+  // totalPrice may be computed elsewhere; include if you prefer:
+  // totalPrice?: number;
 }

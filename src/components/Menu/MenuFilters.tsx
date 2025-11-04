@@ -1,20 +1,20 @@
 import React from 'react';
 
-const MenuFilters: React.FC = () => {
+const MenuFilters = (): JSX.Element => {
     return (
-        <div className="menu-filters">
+        <div className="menu-filters" role="group" aria-label="Menu filters">
             <h2>Filter Menu</h2>
             <div>
-                <label>
-                    <input type="checkbox" />
+                <label htmlFor="filter-vegetarian">
+                    <input id="filter-vegetarian" type="checkbox" name="vegetarian" />
                     Vegetarian
                 </label>
-                <label>
-                    <input type="checkbox" />
+                <label htmlFor="filter-vegan">
+                    <input id="filter-vegan" type="checkbox" name="vegan" />
                     Vegan
                 </label>
-                <label>
-                    <input type="checkbox" />
+                <label htmlFor="filter-glutenfree">
+                    <input id="filter-glutenfree" type="checkbox" name="glutenFree" />
                     Gluten-Free
                 </label>
             </div>

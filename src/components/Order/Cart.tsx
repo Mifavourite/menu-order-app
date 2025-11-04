@@ -1,30 +1,44 @@
 import React, { useContext } from 'react';
-import { OrderContext } from '../../contexts/OrderContext';
+import { useOrderContext } from '../../contexts/OrderContext';
 import { formatPrice } from '../../utils/formatPrice';
 import './Cart.css';
 
-const Cart = () => {
-    const { orderItems, removeFromOrder } = useContext(OrderContext);
+const Cart = (): JSX.Element => {
+    const { orderItems = [], removeFromOrder } = useOrderContext();
 
-    const totalPrice = orderItems.reduce((total, item) => total + item.price, 0);
+    const totalPrice = orderItems.reduce(
+        (total, item) => total + (typeof item.price === 'number' ? item.price : 0),
+        0
+    );
 
     return (
-        <div className="cart">
+        <div className="cart" role="region" aria-label="Shopping cart">
             <h2>Your Cart</h2>
             {orderItems.length === 0 ? (
                 <p>Your cart is empty.</p>
             ) : (
-                <ul>
+                <ul className="items" aria-live="polite">
                     {orderItems.map((item) => (
-                        <li key={item.id}>
-                            <span>{item.name}</span>
-                            <span>{formatPrice(item.price)}</span>
-                            <button onClick={() => removeFromOrder(item.id)}>Remove</button>
+                        <li key={item.id} className="item">
+                            <div className="meta">
+                                <span className="name">{item.name}</span>
+                                <span className="price">{formatPrice(item.price)}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => typeof removeFromOrder === 'function' && removeFromOrder(item.id)}
+                                aria-label={`Remove ${item.name} from cart`}
+                            >
+                                Remove
+                            </button>
                         </li>
                     ))}
                 </ul>
             )}
-            <h3>Total: {formatPrice(totalPrice)}</h3>
+            <div className="total">
+                <span>Total:</span>
+                <strong>{formatPrice(totalPrice)}</strong>
+            </div>
         </div>
     );
 };

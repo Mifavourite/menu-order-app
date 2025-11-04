@@ -1,47 +1,85 @@
+/* Theme styles that use the variables defined in globals.css.
+   Avoid overriding font-family or hardcoded backgrounds so the global
+   theme variables control appearance. */
+
 body {
-    background-color: #121212;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-.header, .footer {
-    background-color: #1e1e1e;
-    padding: 10px;
-    text-align: center;
+/* Header / footer panels */
+.header,
+.footer {
+  background: var(--panel-bg);
+  padding: 12px;
+  text-align: center;
+  border-radius: var(--radius);
 }
 
+/* Menu item card */
 .menu-item {
-    background-color: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 5px;
-    margin: 10px;
-    padding: 15px;
-    transition: background-color 0.3s;
+  background: var(--panel-bg);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 6px;
+  margin: 10px;
+  padding: 15px;
+  transition: background-color 0.2s ease, transform 0.12s ease;
 }
 
-.menu-item:hover {
-    background-color: #333;
+.menu-item:hover,
+.menu-item:focus-within {
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-2px);
 }
 
+/* Use .btn across the app; keep .button as legacy alias */
+.btn,
 .button {
-    background-color: #6200ea;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 15px;
-    cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 0.15s ease, transform 0.08s ease;
 }
 
+.btn:hover,
 .button:hover {
-    background-color: #3700b3;
+  filter: brightness(0.95);
 }
 
-.dark-mode {
-    background-color: #121212;
-    color: #ffffff;
+.btn:disabled,
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.light-mode {
-    background-color: #ffffff;
-    color: #000000;
+/* Theme toggle button */
+.theme-toggle {
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* Dark-theme specific tweaks (globals.css sets variables) */
+.dark-theme .menu-item,
+.dark-theme .header,
+.dark-theme .footer {
+  border-color: rgba(255,255,255,0.06);
+}
+
+.dark-theme .menu-item:hover,
+.dark-theme .menu-item:focus-within {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Focus visible for keyboard users */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--focus);
+  border-radius: 6px;
 }

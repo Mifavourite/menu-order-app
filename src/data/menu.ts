@@ -1,4 +1,12 @@
-export const menuItems = [
+export interface MenuItemType {
+  id: number;
+  name: string;
+  price: number;
+  category?: string;
+  description?: string;
+}
+
+const menuItems: MenuItemType[] = [
   {
     id: 1,
     name: "Margherita Pizza",
@@ -35,3 +43,5 @@ export const menuItems = [
     description: "Rich chocolate cake with a creamy frosting.",
   },
 ];
+
+export default menuItems;
